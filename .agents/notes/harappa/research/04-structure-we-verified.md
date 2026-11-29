@@ -10,6 +10,7 @@ Tags: **[DATA]** we computed it from the raw files · **[PP]** preprint · **[RE
 - ICIT scrape (`yajnadevam/lipi`), reversed into reading order.
 - mayig CISI.
 - open-indus `corrected_concordance.csv` and `splits_v2_ids.json`.
+- KP79 (`koskenni/indus`), used for the 2026-11-29 corrections and §6. See note 06.
 
 **Caveats:**
 - Our scripts sat in the session scratchpad (`r3-hale/`, `r3-copper/`, `r3-hidden/`, `r4-numerals/`, `r4-checks/`). It is temporary and the scripts may be gone.
@@ -43,7 +44,17 @@ Tags: **[DATA]** we computed it from the raw files · **[PP]** preprint · **[RE
   - M176 mostly follows the jar.
   - The arrow is extended by more signs less often than the jar: 15% vs 28%.
 - **"Fish + jar" is a separate construction.** When a jar follows a fish sign, 84–92% of texts continue, usually with M1, against 24% for other heads [DATA].
-- **Stroke signs close with M328.** M328 follows a tall stroke sign 10.8% of the time against 0.6% otherwise (p = 2e-13) [DATA].
+- **"Tall stroke → M328" is a Harappa sealing and tablet formula, not a general rule** (corrected in KP79 Round 2; see note 06) [DATA]
+  - The Round 4 figure of 10.8% against 0.6% (p = 2e-13) was too low. That loader split sealings by side, so the stroke field and M328 ended up in separate deduplicated pieces.
+  - With the sides joined:
+    - Harappa: 74/86 on KP79 and 129/157 on M77 (82–86%); sealings 54/54, tablets 64/68, but seals only 1/13.
+    - **Mohenjo-daro: 0/31 on KP79 and 1/62 on M77.**
+    - None at Lothal or Chanhudaro, and Kalibangan only 2/5.
+  - M328 ends 31% of Harappa texts and 0.1% of Mohenjo-daro texts.
+- **The grammar is pan-Indus** (KP79 Round 2, Angle D) [DATA]
+  - Arrow vs jar, M1 after the jar only, and fish + jar continuing all hold at Lothal, Kalibangan and Chanhudaro, and in the unlinked Mohenjo-daro and Harappa blocks.
+  - Outside Mohenjo-daro and Harappa: arrow-final after a family head 59% vs 2% (p = 4e-14). Lothal alone: 85% vs 4%.
+  - M1 follows the jar in 85% of its occurrences (77/91) and follows the arrow 0 times out of 56.
 - **This is not new.** Bourdeau's CypherSolver notes (`github.com/dbourdeau/cyphersolver/targets/indus/NOTES.md`, 23 Sep 2026) reported the fish → 520 noun-class pattern before Hale [REPO].
 
 ### 2. "Number + counted item"
@@ -112,8 +123,24 @@ Tags: **[DATA]** we computed it from the raw files · **[PP]** preprint · **[RE
   - At Mohenjo-daro, same-text pairs share a house 13.5% of the time against 1.3%.
   - This rests on a few texts with many copies, so it fits batches from a workshop or archive.
 
-### 6. Longest texts and the signboard
-- **Longest texts** [DATA]: the moulded prisms M-494/495 (24/23 signs in ICIT, 26 in M77), a 7-sided seal M-326 with 19 signs, and two 15-sign objects.
+### 6. Two-sided objects and the shape of a text (KP79 Round 2, Angles B and C) [DATA]
+- **Two-sided tablets and sealings are a two-field formula.**
+  - **Field A (side 1) ends like a normal text:** a closer 79% of the time, most often M176.
+  - **Field B (side 2) ends in M328 in 70% of cases** and starts with stroke signs rather than openers.
+  - This is the same structure as the Harappa stroke + M328 field in §3.
+- **Signs before a boundary are closers** at about three times the random-gap rate: 0.74 vs 0.25 for sides, 0.44 vs 0.16 for lines.
+  - Signs after a boundary are rarely openers: 6% against 23–28% for real text starts.
+  - The sign pair spanning a boundary is attested in single-line texts only 30–39% of the time, against 77% for internal pairs.
+  - Lines on seals are mixed: about 60% behave like text endings.
+- **Texts have a closed final slot, a weak opener formula and an open middle.**
+  - H(last) − H(first) = −1.61 bits (z = −25.7).
+  - The five most common final signs end 52% of texts; the five most common first signs start 26%.
+  - Middle positions carry 0–0.6 bits of constraint, so this is **not a rigid slot template**.
+  - After family dedup the ending is no more predictable from the stem than the start is from what follows, so this is **not evidence of suffixing morphology**.
+  - **The closest control is the word sequences of Ur III seal legends**, a label genre that ends in a title or relation word. Indus is closer to it than to any suffixing language tested (Tamil, Finnish, Sanskrit, Linear B).
+
+### 7. Longest texts and the signboard
+- **Longest texts** [DATA]: the moulded prisms M-494/495 (24/23 signs in ICIT, 26 in M77), a 7-sided seal M-326 with 19 signs, and two 15-sign objects. In KP79 the longest are 1583 (28) and 2757 (27). They are near-copies of each other on three rows, and both end in `M328 M328 M328 M162`.
 - **The Dholavira signboard** (ICIT entry 144): none of its 3- or 4-sign sub-sequences recurs anywhere. ICIT has 9 signs where Bisht reports 10 [DATA].
 
 ## Open or contested
@@ -121,7 +148,8 @@ Tags: **[DATA]** we computed it from the raw files · **[PP]** preprint · **[RE
   - **Test:** run Hale's pipeline unchanged on Ur III seal legends and Linear B, where the answer is known.
 - Are numeral-follower profiles predictive out of sample better than control signs of matched frequency?
 - Copper sets: confirm with a second reader working from photographs (CISI vol. 3), and preregister predictions for one-sign edits.
-- M328 stroke fields: quantity or category? This needs an arithmetic or physical correlate on 10 or more objects.
+- M328 stroke fields: quantity or category? This needs an arithmetic or physical correlate on 10 or more objects. The convention is Harappa-specific, so the correlate must also come from Harappa.
+- Is the closed final slot a title or classifier (as in the Ur III legend match) or a grammatical suffix? Directional statistics cannot tell these apart.
 
 ## New words added to glossary
 - None. Proposed, pending approval: *terminal / closer*, *head (penultimate sign)*, *counted item*, *field symbol*, *miniature tablet*.

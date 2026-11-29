@@ -25,7 +25,7 @@ None of them states a licence for the data. Plan to publish derived tables only.
 | **M77 export** — `github.com/paragorth/Indus-` `data/im77/im77_corpus_lines.csv` | text_no, site, object type, side, line, direction, field symbol, level, locus, signs in reading order | 3,916 lines; 2,906 texts; **13,372 signs; 417 types**; 781 `0` markers [DATA] | Code MIT. The corpus is Mahadevan's and not covered by the licence. | `0` = illegible, `*` = doubtful. **M77 "sealing" includes moulded tablets** [DATA]. |
 | indusscript.in (RMRL; M77/IDF-80) | Official online concordance | 2,906 objects | Google sign-in required. Sign drawings are public at `indusscript.in/assets/images/<1–417>.png`. | — |
 | **mayig CISI corpus** — `github.com/mayig/indus-valley-script-corpus` | JSON per object; 396 sign files each listing Parpola, Wells and Mahadevan IDs | 179 objects (M-1 to M-199) | **MIT**, 14 stars | Work in progress |
-| **KP79** — `github.com/koskenni/indus` | Koskenniemi–Parpola 1979 corpus, machine-read | 4,066 inscriptions; 18,381 signs; 687-sign list | No licence; not fully proofread | The only independent third transcription. Its 1979 sign numbers need a crosswalk. |
+| **KP79** — `github.com/koskenni/indus` | Koskenniemi–Parpola 1979 corpus, machine-read | 4,066 inscriptions; 18,381 signs; 687-sign list | Book is **CC BY** (Helda metadata); repo TSVs have no licence; not fully proofread | **Not an independent third witness.** Where M77 and ICIT disagree it follows M77 64–68% of the time. Only 42% (1,711 objects) can be linked to M77 by ID. About 12 bad OCR tokens. Use `lines_code`, not `/`. See note 06. |
 | **open-indus** — `github.com/HarshInvader/open-indus` (Garlapati) | Corrected concordance; family split; 41 open tables (1931–40 registers, find-spots, tablets) | 198 experiments; ~14,100 tests in a ledger | MIT / CC BY. **Sign texts are stripped out** (rebuild with `datasets/fetch.py corpus`). | Rebuilding the split is non-deterministic: ~220 of 571 held-out texts change. Use the committed `datasets/splits/splits_v2_ids.json` (seed 1977, 2,270 texts, 1,477 families, 571 held out). |
 | `shaunmortal/indus` `data/` | ICIT tables as CSV, `mahadevan_appendixV.json`, Mackay/Vats seal sizes, `bridge_WM.json` | — | MIT / CC BY | — |
 | HF `joyboseroy/indus-sequences-nulls` | Real sequences plus named null corpora | — | MIT code | Ready-made test material |
@@ -47,6 +47,18 @@ None of them states a licence for the data. Plan to publish derived tables only.
 - **shaunmortal `bridge_WM.json`**: 176 Wells signs, about 88.6% of ICIT tokens.
 - **Garg `bridge.json`** (Zenodo 21497936): 85 signs.
 - **mayig**: 307 Parpola signs carry both a Wells and a Mahadevan ID.
+- **Our KP79 ↔ M77 ↔ Wells crosswalk** (KP79 Round 1, note 06) [DATA]
+  - Held-out over 50 splits: 93.9% of KP79 tokens mapped, 84.4% agreement by rank, 88.0% by drawn variant.
+  - It independently confirms the corrected fish pairing (M65=W235, M67=W240, M72=W233, M59=W220).
+
+### Automated allograph consolidation: what context can and cannot do
+Source: KP79 Round 2, Angle A, using K&P's drawn variants with M77 as ground truth [DATA].
+- **Different signs separate almost perfectly from context:** 99.2% of 4,355 different-sign pairs. Power is ≥0.94 at 20 occurrences per sign.
+- **Variants of the same sign only partly do:** **about 70% agreement** with M77's split-or-merge decisions (75% when stratified by site and object type). Small sample: 20 labelled pairs.
+  - With at least 20 occurrences of the rarer variant: 80–88%.
+  - Below 20 occurrences: 43%.
+- **"Distinct" means "different distribution", not "different sign".** The test also fires on splits by site (64%) and by object type (75%), and on positional variants such as M267 (KP rank 383, variant 420 opens texts 85% of the time) and on repeated formulae.
+- **Rule:** use context only to raise flags. Require at least 20 unique occurrences per variant, stratify by site and object type, and check for positional or formula explanations before splitting a sign.
 
 ### Where the 12.9% M77–ICIT disagreement comes from
 Source: Garlapati, Zenodo 24371567, read in full [PP].

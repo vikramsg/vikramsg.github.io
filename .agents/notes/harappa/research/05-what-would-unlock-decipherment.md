@@ -55,7 +55,7 @@ The corpus has about 2,270 distinct texts, about 13–18k tokens, a mean of 4–
 
 | Level | Status |
 |---|---|
-| (a) Grouping variant forms and consolidating the sign list | **Achievable now.** The 12.9% disagreement between editions is the main bottleneck. |
+| (a) Grouping variant forms and consolidating the sign list | **Achievable now, partly.** The 12.9% disagreement between editions is the main bottleneck. Tested on K&P's drawn variants, context alone agrees with M77 about 70% of the time, and only at ≥20 occurrences per variant (notes 03, 06). |
 | (b) Structural segmentation (slots, closers, numeral + counted item) | **Partly done** (note 04). |
 | (c) Meaning classes from context, images and object type | **Weak.** Copper tablets tie whole strings to images, not single signs. |
 | (d) Sound values | **Not achievable without external anchors.** |
@@ -80,6 +80,12 @@ The corpus has about 2,270 distinct texts, about 13–18k tokens, a mean of 4–
   3. Rakhigarhi: only 12 objects in ICIT despite recent seasons; a 7-sign sealing remains unpublished.
   4. CISI 3.4.
 - **Gulf and Mesopotamia:** ICIT has 42 objects from West and Central Asia. **Savirinc round 50 found no Indus-sign seal impressed on any inscribed cuneiform tablet** [REPO].
+- **The round Gulf seals' foreign sign order holds on a third transcription** (KP79 Round 2, note 06) [DATA]
+  - 14 round Gulf-type seals use ordinary Indus signs (98% are known), but **only 34% of their sign pairs occur in the heartland, against 81%** (length-matched null, p = 0.0005).
+  - Non-round Indus-type objects found abroad are normal (74%, p = 0.30).
+  - In West Asian texts M1 is the most frequent sign (8.5%), against 0.5–0.8% in the heartland.
+  - This is still the best evidence that Indus signs were used to write non-Indus sequences, possibly foreign names. It is now confirmed across M77, ICIT and KP79, but on only 14 texts.
+- **The text shape points to a label genre** (note 04 §6). The closed final slot best matches Ur III seal legends, whose final word is a title or relation word. Any anchor-based decipherment should expect seal texts to be names plus titles or classifiers, not sentences.
 
 ### Quantified unlock conditions
 | Route | Threshold | Source |
@@ -101,10 +107,11 @@ The corpus has about 2,270 distinct texts, about 13–18k tokens, a mean of 4–
 ### Highest-payoff work we can do now (open data only)
 1. **Calibrate the arrow/jar split.** Run Hale's pipeline unchanged on Ur III seal legends and Linear B, to tell a noun-class marker from fixed collocations.
 2. **Predict numeral profiles out of sample.** Fit them on `splits_v2` training families and predict held-out families, scored against control signs of matched frequency.
-3. **Score frozen predictions against KP79.** Garg (Zenodo 21497936) and Toppe have sealed predictions. KP79 (`koskenni/indus`) is a third transcription they never developed on.
+3. ~~Score frozen predictions against KP79.~~ **Done for Garg** (note 06). P3, his main falsifier, passes (74% vs 25–36% under shuffling), as do P7–P9. P1 and P2 pass only after merging KP's three jar ranks, and P4–P6 depend on how his wording is read. Caveat: KP79 mostly re-transcribes the same objects, so this shows the predictions survive a different transcription, not that they hold on new objects. Toppe's sealed predictions remain to be scored.
 4. **Group variant sign forms** with image-plus-context models. Sign drawings are at `indusscript.in/assets/images/<n>.png`. Model on Proto-Elamite and Cypro-Minoan methods.
 5. **Test the Tamil Nadu graffiti claim properly.** This would need sequences per sherd from RMRL, plus a control set of random geometric marks.
 6. **Request legitimate access** from ICIT (A. Fuls) and RMRL (IDF-80), to escape the scrape and licence problems.
+7. **Find Koskenniemi & Parpola, *Documentation and Duplicates of the Texts in the Indus Script*** (Helsinki 1980, ISBN 951-45-2149-8). It holds the KP↔Mahadevan cross-reference that would link the remaining 58% of KP79 (2,355 objects), including Lothal, Kalibangan, Chanhudaro, the small sites and West Asia. It is not online, so this means a library or interlibrary-loan request.
 
 ## Open or contested
 - Whether the beaker-style route could work for Indus: an unprovenanced object carrying Indus signs alongside a known name. Any candidate would face authenticity disputes, as the Linear Elamite beakers did.
@@ -115,4 +122,4 @@ The corpus has about 2,270 distinct texts, about 13–18k tokens, a mean of 4–
 - None. Proposed, pending approval: *biscriptual / digraphic*, *external anchor*, *logo-syllabic*, *Proto-Elamite*, *Linear Elamite*.
 
 ## Next question
-- Of the "work now" list, which is the cheapest real test? Probably #3 (frozen predictions against KP79) or #1 (calibrating Hale's pipeline on Ur III).
+- Of the "work now" list, which is the cheapest real test? With #3 done, it is #1: run the arrow/jar and closed-final-slot analyses unchanged on Ur III seal legends.
