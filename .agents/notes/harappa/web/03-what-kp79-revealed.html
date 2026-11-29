@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b4532a'/><path d='M16 6 C21 12 21 18 16 24 C11 18 11 12 16 6 Z' fill='none' stroke='%23faf6ef' stroke-width='2.4'/><path d='M16 24 L12 28 M16 24 L20 28' stroke='%23faf6ef' stroke-width='2.4' stroke-linecap='round'/></svg>">
+  <title>03 · What the New KP79 Dataset Actually Revealed</title>
+  <style>
+    :root {
+      --bg: #faf6ef;
+      --card: #fffdf9;
+      --surface: #f4ede1;
+      --ink: #1f1c18;
+      --muted: #625a50;
+      --accent: #b4532a;
+      --accent-dark: #8e3e1d;
+      --accent-soft: #f6e4da;
+      --teal: #25636b;
+      --teal-soft: #e0f0f1;
+      --gold: #a16e16;
+      --gold-soft: #f7ecd2;
+      --border: #e4dbcd;
+      --ok: #256f46;
+      --ok-soft: #e2f4ea;
+      --warn: #a63232;
+      --warn-soft: #fbe8e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .header-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .crumb { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+    .crumb:hover { color: var(--accent); }
+    .step-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .progress-track { height: 3px; background: var(--border); width: 100%; }
+    .progress-fill { height: 100%; background: var(--accent); width: 20%; transition: width 0.25s ease; }
+
+    .step-nav {
+      max-width: 940px;
+      margin: 1rem auto 0;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--ink); }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    main {
+      flex: 1;
+      max-width: 940px;
+      width: 100%;
+      margin: 1.25rem auto 2rem;
+      padding: 0 1.5rem;
+    }
+
+    .step {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 10px 30px rgba(31, 28, 24, 0.04);
+    }
+    .step.active { display: block; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .tag.teal { background: var(--teal-soft); color: var(--teal); }
+    .tag.gold { background: var(--gold-soft); color: var(--gold); }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.8rem;
+      line-height: 1.25;
+      margin: 0 0 0.55rem;
+    }
+    .lead { color: var(--muted); font-size: 1.02rem; margin: 0 0 1.4rem; max-width: 68ch; }
+
+    .playground {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .pg-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.48rem 0.92rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.selected { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.2rem;
+    }
+
+    .detail-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.95rem;
+    }
+    .detail-box.teal { border-left-color: var(--teal); }
+    .detail-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .detail-box.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+
+    .takeaway {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.94rem;
+    }
+    .takeaway strong { color: var(--accent-dark); }
+
+    .bar-row { margin-bottom: 0.75rem; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .bar-bg { height: 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.muted { background: #a89f92; }
+
+    /* Tablet flip stage */
+    .tablet-card {
+      background: #eadbc3;
+      border: 3px solid #9d8566;
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .tablet-side-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--card);
+      color: var(--accent-dark);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .tablet-signs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .t-chip {
+      background: var(--card);
+      border: 2px solid #8e7556;
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .t-chip.closer { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+    .t-chip.m328 { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+    /* City grid */
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .city-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.9rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .city-card:hover { border-color: var(--accent); }
+    .city-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .city-card.lit { border-color: var(--ok); background: var(--ok-soft); }
+    .city-card.dim { opacity: 0.55; }
+    .city-card strong { display: block; font-size: 0.95rem; }
+    .city-card span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+    footer {
+      max-width: 940px;
+      width: 100%;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--accent-dark); color: #fff; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .kbd-hint { font-size: 0.8rem; color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .step { padding: 1.35rem 1.2rem; }
+      .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="crumb" href="index.html">← Harappan Research Notes</a>
+      <span class="step-counter" id="stepCounter">Step 1 of 5</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <nav class="step-nav" id="stepNav" aria-label="Walkthrough steps">
+    <button class="pill active" data-step="0">1. Not a 3rd Judge</button>
+    <button class="pill" data-step="1">2. Front &amp; Back Cards</button>
+    <button class="pill" data-step="2">3. Name + Title Shape</button>
+    <button class="pill" data-step="3">4. Across the Cities</button>
+    <button class="pill" data-step="4">5. Variant Detective</button>
+  </nav>
+
+  <main>
+    <!-- STEP 1: NOT AN INDEPENDENT 3RD JUDGE -->
+    <section class="step active" id="step-0">
+      <div class="badge-row">
+        <span class="tag">Finding 1 · Audit</span>
+        <span class="tag gold">github.com/koskenni/indus</span>
+      </div>
+      <h1>Surprise #1: KP79 Is Not an Independent "3rd Judge"</h1>
+      <p class="lead">We hoped the newly released 1979 Finnish catalog (<code>KP79</code>) would act as an independent tiebreaker whenever <code>M77</code> and <code>ICIT</code> disagree. Checking the actual data proved it doesn't—and the 1979 book itself explains why.</p>
+
+      <div class="playground">
+        <div class="pg-label">When M77 and ICIT disagree on a sign, who does KP79 side with?</div>
+        <div class="panel" style="margin-bottom:0.9rem;">
+          <div class="bar-row">
+            <div class="bar-meta"><span>KP79 agrees with M77 (Mahadevan 1977)</span><span>64–68%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:67%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>KP79 agrees with ICIT (Wells &amp; Fuls)</span><span>13–24%</span></div>
+            <div class="bar-bg"><div class="bar-fill teal" style="width:20%;"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-meta"><span>KP79 picks a third sign (disagrees with both)</span><span>10–19%</span></div>
+            <div class="bar-bg"><div class="bar-fill muted" style="width:15%;"></div></div>
+          </div>
+        </div>
+
+        <div class="detail-box warn">
+          <strong>Why it leans toward M77:</strong> Reading the scanned 1979 book revealed that the Finnish team explicitly copied revisions from Mahadevan's 1977 book—and Mahadevan had earlier used their 1973 book! All three also worked from the same old 1930s photos. Plus we caught ~12 OCR glitches (7× a missing sign misread as sign 350, 2 ink smudges, 3 <code>?</code> damage marks) and cleaned them out before running our tests.
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Where KP79 <em>did</em> shine anyway:</strong> Its 1979 book is confirmed open-access (<code>CC BY</code>), it independently confirmed the corrected <strong>5-fish sign map</strong>, and its rich extra columns (drawn variant codes + line/side codes) unlocked four brand-new discoveries!
+      </div>
+    </section>
+
+    <!-- STEP 2: TWO-SIDED TABLETS = BUSINESS CARDS -->
+    <section class="step" id="step-1">
+      <div class="badge-row">
+        <span class="tag">Finding 2 · Multi-Line &amp; Multi-Side</span>
+        <span class="tag teal">554 Two-Sided Objects</span>
+      </div>
+      <h1>Two-Sided Tablets Act Like Front-and-Back Cards, Not Sentences</h1>
+      <p class="lead">Do Harappan inscriptions wrap from Side 1 onto Side 2 like a long sentence—or are they two separate fields, like the front and back of an ID badge or receipt?</p>
+
+      <div class="playground">
+        <div class="pg-label">Flip a typical Harappan two-sided tablet (and check the "longest text" myth!)</div>
+        <div class="btn-group" id="tabletSwitch">
+          <button class="btn selected" data-side="front">Front (Side 1)</button>
+          <button class="btn" data-side="back">Back (Side 2)</button>
+          <button class="btn" data-side="lines">2-Line Square Seal</button>
+          <button class="btn" data-side="longest">The "28-Sign" Longest Text</button>
+        </div>
+
+        <div class="tablet-card" id="tabletVisual"></div>
+        <div class="detail-box teal" id="tabletExplain"></div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Why this matters:</strong> Even the famous "28-sign longest Harappan inscription" turns out to be a 3-row stamped formula (ending in <code>M328 M328 M328 M162</code>)—not a long hidden paragraph of prose!
+      </div>
+    </section>
+
+    <!-- STEP 3: NAME + TITLE SHAPE (UR III MATCH) -->
+    <section class="step" id="step-2">
+      <div class="badge-row">
+        <span class="tag">Finding 3 · Word Shape</span>
+        <span class="tag gold">Compared Against 6 Real Scripts</span>
+      </div>
+      <h1>Harappan Seals Look Like Mesopotamian "Name + Title" Badges</h1>
+      <p class="lead">We tested whether Harappan behaves like a normal spoken language that glues endings onto words (like Tamil, Finnish, or Sanskrit). The result was surprising: <strong>just 5 signs end 52% of all Harappan texts!</strong></p>
+
+      <div class="playground">
+        <div class="pg-label">How tightly locked is the FINAL sign vs. the FIRST sign? (Bigger bar = tighter ending)</div>
+        <div class="panel" style="margin-bottom:0.9rem;">
+          <div class="bar-row">
+            <div class="bar-meta"><span>Harappan / Indus Script</span><span>1.57 bits tighter at the end</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:98%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Ur III Mesopotamian Seal Legends (Name + Title/Job!)</span><span>1.10 bits — CLOSEST MATCH</span></div>
+            <div class="bar-bg"><div class="bar-fill ok" style="width:70%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Tamil (suffixing spoken language)</span><span>0.73 bits</span></div>
+            <div class="bar-bg"><div class="bar-fill teal" style="width:46%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Finnish (suffixing spoken language)</span><span>0.44 bits</span></div>
+            <div class="bar-bg"><div class="bar-fill teal" style="width:28%;"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-meta"><span>Sanskrit &amp; Linear B (suffixing spoken languages)</span><span>0.25–0.28 bits</span></div>
+            <div class="bar-bg"><div class="bar-fill muted" style="width:18%;"></div></div>
+          </div>
+        </div>
+
+        <div class="detail-box ok">
+          <strong>Plain-English reading of this chart:</strong> Harappan openings and middles are wide open (not a rigid zip-code table), while the ending snaps shut onto a tiny handful of closing signs (and the Jar sign separates cleanly from the sign before it <strong>74%</strong> of the time). That matches <strong>Mesopotamian seal badges</strong> (open personal name → fixed ending like <em>"scribe"</em> or <em>"servant of..."</em>) much closer than regular spoken sentences!
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Honest catch:</strong> Statistics alone still can't tell whether that closing sign is a <em>word/title</em> ("merchant", "official") or a <em>grammatical ending</em> ("-of"). Both leave the exact same footprint.
+      </div>
+    </section>
+
+    <!-- STEP 4: PAN-INDUS RULES VS LOCAL CUSTOMS -->
+    <section class="step" id="step-3">
+      <div class="badge-row">
+        <span class="tag">Finding 4 · Geography</span>
+        <span class="tag teal">Pan-Indus vs. Local City Habits</span>
+      </div>
+      <h1>One Civilization-Wide Grammar, Plus Local City Habits</h1>
+      <p class="lead">Using KP79's site blocks across India, Pakistan, and the Persian Gulf, we checked which rules were shared across the entire Indus world—and which ones belonged to a single city!</p>
+
+      <div class="playground">
+        <div class="pg-label">Toggle a rule to see which cities follow it</div>
+        <div class="btn-group" id="ruleSwitch">
+          <button class="btn selected" data-rule="arrow">Rule 1: Arrow vs. Jar + M1 blocked</button>
+          <button class="btn" data-rule="m328">Rule 2: Tall Strokes → M328</button>
+          <button class="btn" data-rule="gulf">Rule 3: Scrambled Pairs &amp; West Asia M1</button>
+        </div>
+
+        <div class="city-grid" id="cityGrid"></div>
+        <div class="detail-box" id="cityExplain"></div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Big correction we caught on ourselves:</strong> Earlier we thought <code>tall strokes → M328</code> was a general Indus rule. Testing site-by-site on KP79 proved it's strictly a <strong>Harappa-city custom</strong> (54/54 on Harappa sealings, <strong>0</strong> at Mohenjo-daro and Lothal!). Meanwhile, <strong>Arrow vs. Jar + M1</strong> is rock-solid from Punjab all the way down to Gujarat.
+      </div>
+    </section>
+
+    <!-- STEP 5: VARIANT DETECTIVE -->
+    <section class="step" id="step-4">
+      <div class="badge-row">
+        <span class="tag">Finding 5 · Handwriting Variants</span>
+        <span class="tag gold">Testing 654 Drawn Variants → 401 Signs</span>
+      </div>
+      <h1>Can a Sign's Neighbors Catch Fake Handwriting Variants?</h1>
+      <p class="lead">KP79 grouped 654 drawn variants into 401 signs—while M77 split 14 of those groups into <em>separate</em> signs. We tested whether looking only at a sign's <strong>position + neighbors</strong> can tell which ones are really separate signs!</p>
+
+      <div class="playground">
+        <div class="pg-label">Pick how many times the rarer variant appears in the corpus</div>
+        <div class="btn-group" id="freqSwitch">
+          <button class="btn" data-freq="low">Rare (&lt;20 examples)</button>
+          <button class="btn" data-freq="mid">Medium (20–49 examples)</button>
+          <button class="btn selected" data-freq="high">Common (50+ examples)</button>
+          <button class="btn" data-freq="m267">Cool Twist: Sign M267</button>
+        </div>
+
+        <div class="panel" id="freqVisual" style="margin-bottom:0.9rem;"></div>
+        <div class="detail-box" id="freqExplain"></div>
+      </div>
+
+      <div class="takeaway">
+        <strong>The practical lesson:</strong> Checking neighbors is a great <strong>alarm bell</strong> when a sign appears at least 20 times (catching 80–88% of splits!), <em>not</em> an autopilot—because real handwriting styles (like <code>M267</code>) can also change slightly depending on where in a seal they sit.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="nav-btn" id="prevBtn" disabled>← Back</button>
+    <span class="kbd-hint">Tip: Use ← and → arrow keys</span>
+    <button class="nav-btn primary" id="nextBtn">Next →</button>
+  </footer>
+
+  <script>
+    // ---------- Navigation ----------
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const pills = Array.from(document.querySelectorAll('.pill'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const stepCounter = document.getElementById('stepCounter');
+    const progressFill = document.getElementById('progressFill');
+    let currentStep = 0;
+
+    function goToStep(idx) {
+      currentStep = Math.max(0, Math.min(steps.length - 1, idx));
+      steps.forEach((s, i) => s.classList.toggle('active', i === currentStep));
+      pills.forEach((p, i) => p.classList.toggle('active', i === currentStep));
+      stepCounter.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+      progressFill.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.textContent = currentStep === steps.length - 1 ? 'Done ✓' : 'Next →';
+      nextBtn.disabled = currentStep === steps.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    pills.forEach(p => p.addEventListener('click', () => goToStep(Number(p.dataset.step))));
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && currentStep < steps.length - 1) goToStep(currentStep + 1);
+      if (e.key === 'ArrowLeft' && currentStep > 0) goToStep(currentStep - 1);
+    });
+
+    // ---------- Step 2: Tablet Flip ----------
+    const tabletStates = {
+      front: {
+        badge: 'Side 1 (Front) · 554 two-sided tablets & sealings',
+        chips: [
+          { t: 'Opener / Stem', cls: '' },
+          { t: 'Middle signs', cls: '' },
+          { t: 'Closer (Jar / Arrow / M176)', cls: 'closer' }
+        ],
+        sub: 'Ends like a complete standalone seal 79% of the time!',
+        text: '<strong>Side 1 is a finished unit:</strong> Nearly 4 out of 5 two-sided objects end Side 1 with a normal full closing sign (most often <code>M176</code>, Jar, or Arrow)—meaning the text stops cleanly before you flip the tablet over.'
+      },
+      back: {
+        badge: 'Side 2 (Back) · Separate administrative field',
+        chips: [
+          { t: 'Tall strokes (||, |||, ||||)', cls: '' },
+          { t: 'M328 (U-shaped closer)', cls: 'm328' }
+        ],
+        sub: 'Ends in M328 70% of the time — starts with strokes, not normal openers!',
+        text: '<strong>Side 2 is a completely different formula:</strong> Instead of continuing Side 1, the back side usually stamps a tall-stroke count followed by <code>M328</code>—like stamping a batch code or count on the back of a ticket.'
+      },
+      lines: {
+        badge: '2-Line Square Seal · 120 seals',
+        chips: [
+          { t: 'Line 1 → Stop (~60%)', cls: 'closer' },
+          { t: 'Line 2 → Continuation or Label', cls: '' }
+        ],
+        sub: 'Pairs crossing a line break only appear in 1-line texts 30–39% of the time (vs. 77% normally)',
+        text: '<strong>Multi-line seals are a mix:</strong> About 60% of line breaks act like full phrase stops—and shifting our boundary check by just 1 sign makes the effect vanish completely.'
+      },
+      longest: {
+        badge: 'Inscriptions 1583 (28 signs) & 2757 (27 signs)',
+        chips: [
+          { t: 'Row 1 (formula)', cls: '' },
+          { t: 'Row 2 (formula)', cls: '' },
+          { t: 'Row 3: ... M328 M328 M328 M162', cls: 'm328' }
+        ],
+        sub: 'A near-copy pair of 3-row objects — NOT a 28-word prose sentence!',
+        text: '<strong>Myth busted:</strong> People often cite "a 26–28 sign Harappan text" as proof of long sentences. In KP79, the two longest inscriptions (28 and 27 signs) are near-copies of a 3-row stamped tablet whose last row repeats <code>M328</code> three times.'
+      }
+    };
+
+    function renderTablet(key) {
+      const s = tabletStates[key];
+      document.getElementById('tabletVisual').innerHTML = `
+        <div class="tablet-side-badge">${s.badge}</div>
+        <div class="tablet-signs">${s.chips.map(c => `<span class="t-chip ${c.cls}">${c.t}</span>`).join('')}</div>
+        <div style="font-size:0.86rem; color:var(--muted); font-weight:600;">${s.sub}</div>
+      `;
+      document.getElementById('tabletExplain').innerHTML = s.text;
+    }
+    document.querySelectorAll('#tabletSwitch .btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#tabletSwitch .btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        renderTablet(b.dataset.side);
+      });
+    });
+    renderTablet('front');
+
+    // ---------- Step 4: Cities Map ----------
+    const cityRules = {
+      arrow: {
+        cities: [
+          { name: 'Mohenjo-daro', sub: '51% vs 1% · Holds!', state: 'lit' },
+          { name: 'Harappa', sub: '51% vs 1% · Holds!', state: 'lit' },
+          { name: 'Lothal (Gujarat)', sub: '85% vs 4% · Holds!', state: 'lit' },
+          { name: 'Kalibangan', sub: '3/5 vs 0/30 · Holds!', state: 'lit' },
+          { name: 'Chanhudaro', sub: '36% vs 0% · Holds!', state: 'lit' },
+          { name: 'West Asia / Gulf', sub: 'Too few (n=1)', state: 'dim' }
+        ],
+        cls: 'detail-box ok',
+        text: '<strong>Pan-Indus Standard!</strong> Across every testable city from Punjab to Gujarat, Fish / M336+M89 / M155 take the <strong>Arrow</strong>, everything else takes the <strong>Jar</strong>, <code>M1</code> <em>never</em> follows Arrow (0/56), and <code>Fish + Jar</code> keeps going (10/10 at Lothal!).'
+      },
+      m328: {
+        cities: [
+          { name: 'Harappa', sub: '54/54 sealings · 64/68 tablets!', state: 'lit' },
+          { name: 'Mohenjo-daro', sub: '0 of 31 · Absent', state: 'dim' },
+          { name: 'Lothal (Gujarat)', sub: '0 · Absent', state: 'dim' },
+          { name: 'Kalibangan', sub: 'Absent', state: 'dim' },
+          { name: 'Chanhudaro', sub: '0 · Absent', state: 'dim' },
+          { name: 'West Asia / Gulf', sub: 'Absent', state: 'dim' }
+        ],
+        cls: 'detail-box teal',
+        text: '<strong>Harappa-Only Local Custom!</strong> Pairing tall strokes with the U-shaped <code>M328</code> sign happens on 100% of Harappa sealings (54/54) and 94% of Harappa tablets (64/68)—and <strong>never once</strong> at Mohenjo-daro, Lothal, or Chanhudaro.'
+      },
+      gulf: {
+        cities: [
+          { name: 'Round Gulf Seals', sub: 'Only 34% familiar pairs!', state: 'selected' },
+          { name: 'West Asia (All)', sub: 'M1 is #1 sign (8.5% vs 0.6%)!', state: 'selected' },
+          { name: 'Square Seals Abroad', sub: '74% familiar pairs (normal)', state: 'lit' },
+          { name: 'Mohenjo-daro', sub: '81% familiar pairs (normal)', state: 'dim' },
+          { name: 'Harappa', sub: '81% familiar pairs (normal)', state: 'dim' },
+          { name: 'Lothal (Gujarat)', sub: 'High M1 (6.6%), low M176', state: 'lit' }
+        ],
+        cls: 'detail-box warn',
+        text: '<strong>Confirmed on a 3rd transcription:</strong> Round Gulf seals use 98% normal Indus signs, but only <strong>34% of their pairs</strong> exist back home (vs. 81% normally). And sign <code>M1</code> explodes from 0.6% in the heartland to <strong>8.5% in West Asia</strong> (making it the #1 sign abroad!).'
+      }
+    };
+
+    function renderCities(key) {
+      const r = cityRules[key];
+      document.getElementById('cityGrid').innerHTML = r.cities.map(c => `
+        <div class="city-card ${c.state}">
+          <strong>${c.name}</strong>
+          <span>${c.sub}</span>
+        </div>
+      `).join('');
+      const box = document.getElementById('cityExplain');
+      box.className = r.cls;
+      box.innerHTML = r.text;
+    }
+    document.querySelectorAll('#ruleSwitch .btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#ruleSwitch .btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        renderCities(b.dataset.rule);
+      });
+    });
+    renderCities('arrow');
+
+    // ---------- Step 5: Variant Detective ----------
+    const freqData = {
+      low: {
+        pct: 43, label: 'Accuracy when rarer variant has <20 examples', cls: 'warn',
+        boxCls: 'detail-box warn',
+        text: '<strong>Too little data (43% accuracy, only 25% of false merges caught):</strong> When a variant only shows up 8–12 times (like ranks 332, 268, 91), neighbors simply don\'t give enough statistical power to tell handwriting styles apart from separate signs.'
+      },
+      mid: {
+        pct: 80, label: 'Accuracy when rarer variant has 20–49 examples', cls: 'teal',
+        boxCls: 'detail-box teal',
+        text: '<strong>Sweet spot starts at 20 examples (80% accuracy):</strong> Once both variants appear at least 20 times, checking position and neighbors starts reliably flagging true splits.'
+      },
+      high: {
+        pct: 88, label: 'Accuracy when rarer variant has 50+ examples (100% of real splits caught!)', cls: 'ok',
+        boxCls: 'detail-box ok',
+        text: '<strong>Strong detector (88% accuracy, 100% recall of real splits!):</strong> Context cleanly caught all of M77\'s major splits inside KP79 ranks—Rank 86 (<code>M162</code> vs <code>M169</code>), Rank 123 (<code>M102</code> vs <code>M89</code>), Rank 124 (<code>M104</code> vs <code>M95</code>), and Rank 121 (<code>M86/M97/M98</code>).'
+      },
+      m267: {
+        pct: 85, label: 'Variant 420 opens a text 85% of the time (vs. Variant 162 at 56%)', cls: '',
+        boxCls: 'detail-box',
+        text: '<strong>Why computers still need humans (Rank 383 = M267):</strong> Our context detector flagged two versions of the famous opener sign <code>M267</code> as "different signs" (<code>p = 0.0001</code>). Why? Variant 420 opens seals 85% of the time while Variant 162 opens them 56% of the time—just like how a real handwriting style (like capital vs. lowercase letters!) changes based on position!'
+      }
+    };
+
+    function renderFreq(key) {
+      const d = freqData[key];
+      document.getElementById('freqVisual').innerHTML = `
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="bar-meta"><span>${d.label}</span><span>${d.pct}%</span></div>
+          <div class="bar-bg"><div class="bar-fill ${d.cls}" style="width:${d.pct}%;"></div></div>
+        </div>
+      `;
+      const box = document.getElementById('freqExplain');
+      box.className = d.boxCls;
+      box.innerHTML = d.text;
+    }
+    document.querySelectorAll('#freqSwitch .btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#freqSwitch .btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        renderFreq(b.dataset.freq);
+      });
+    });
+    renderFreq('high');
+  </script>
+</body>
+</html>
