@@ -128,4 +128,19 @@ Pretty cool, but required lots of pieces to fall in place.
 ### But apps don't support it yet
 
 Having said all that, most terminal apps don't in fact support `7577` yet.
+[OpenCode](https://github.com/anomalyco/opencode/issues/66462) and [Antigravity](https://github.com/google-antigravity/antigravity-cli/issues/1939)
+among others don't support it.
+So I had to build my own [wrapper](https://github.com/vikramsg/dotfiles/pull/489).
+For `opencode` its a bit more involved because both `OpenTUI`, the app `opencode` is built on and `opencode` itself have to support it.
+But I based it on `7577` assuming that eventually apps will support it and I can get rid of my wrapper.
 
+## Final thoughts
+
+Having written all those words, I have hopefully convinced you dear reader, that terminals are complicated!
+And maybe, your takeaway is to stay away from them.
+I would also prefer to not be inside terminals all the time.
+Ultimately what I want is for my tools to get out of the way while I build software to solve customer problems.
+But instead I often spend a lot of time on tools.
+
+However, I do feel like terminals have progressed rapidly in the last few years to the point that I can see them become genuine app platforms in the near future (but not yet).
+And my current belief is that both terminals and ADEs have high friction, therefore the more powerful nature of terminals win out.
