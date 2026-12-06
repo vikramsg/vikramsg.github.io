@@ -75,3 +75,57 @@ However, `herdr` only knows that `opencode` is running inside the pane.
 It does not by default know which session of `opencode` is running.
 So for example, after a session with `opencode`, if you quit, it shows a helpful message like - Resume with `opencode -s ses1241234235`. 
 That was the session id that opencode was running.
+And herdr does not know it.
+So for example, if `herdr` crashes, or your laptop crashes and you restart, `herdr` can bring back all panes exactly as they were, but does not know how to reopen the sessions that you were on.
+It can start `opencode` but it does not know it had to do `opencode -s ses1241234235`.
+So, for example, [herdr](https://herdr.dev/tui/docs/session-state/) has to build an integration with every single agent that can be resumed.
+In effect `herdr` an agent multiplexer has to build custom code for every agent that it supports rather than agent apps supporting the multiplexer they are running on because no standard exists. 
+Or existed until `7577`.
+
+With `7577`, the terminal/multiplexer that supports it, injects the environment variable `OSC7577_TOKEN` and the terminal app that supports it, uses it to inject roughly the following
+
+```
+ESC ] 7577 ; pid=74877:time=1795543200:<opencode -s ses1241234235> ESC \
+```
+
+Note that this is not really what it is doing, but hopefully is a good enough paraphrase to explain the idea.
+So now, the terminal knows what session is actually running.
+And this is more general than agents.
+If NeoVim is running, NeoVim can just say, it was running `nvim /path/to/file`.
+And so after a crash, all the terminal has to do is rerun the commands that each app reported and we get a full restore.
+
+### More than just restore
+
+However, as with all such standards, it is more powerful that just allowing restores.
+And so I have to go back to the topic I started with.
+Agents and why I am preferring to use the terminal to interact with them for now.
+One of the things I do a lot, is `fork` an `opencode` session.
+Forking means that I take the current state of the covnersation, and create a new session that stops at the current state, while the session I forked from continues.
+There are various reasons I do this, for example, not to re-provide instructions while doing a similar but different task, or to do a deepdive while the other session works on completing the task.
+
+The problem with this approach was that the UX was always very awkward.
+I would create a new pane split, then start `opencode`, then find the running session, then fork it.
+And then start the conversation I was going to have.
+By which time I have often forgotten what I wanted to do.
+However, I could not figure out a better approach for this.
+
+Until `7577` of course.
+Notice the ingredients.
+I have a terminal multiplexer, that has shortcuts for splitting panes.
+The multiplexer is very customizable so I can assign shortcuts to launch another app in a new split if I so wish.
+I have an `opencode -s ses1241234235` session running in a pane.
+And `opencode` has a really good API that allows forking sessions via api calls.
+So with `7577` the following sequence becomes possible
+
+1. Create a fork script that takes an `opencode` session id and forks it at the current state of conversation.
+2. Create a shortcut that lets `herdr` call the fork script and provide the  opencode session it is running  (which it knows because of `7577`)
+3. Additionally let the shortcut open the fork in a new split.
+
+And that's it.
+I now have a single key combination that on pressing, I get near instant fork of the session and I can start agenting.
+Pretty cool, but required lots of pieces to fall in place.
+
+### But apps don't support it yet
+
+Having said all that, most terminal apps don't in fact support `7577` yet.
+
