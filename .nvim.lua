@@ -1,5 +1,13 @@
 -- Project-local Neovim config. Loaded when 'exrc' is set; Neovim asks you to :trust it once.
 
+-- Distraction-free writing: no line numbers and no gitsigns gutter (hunk navigation still works).
+vim.o.number = false
+local ok, gitsigns = pcall(require, "gitsigns")
+if ok then
+	gitsigns.toggle_signs(false)
+	gitsigns.toggle_numhl(false)
+end
+
 -- :Snack My Note  -> runs `make snack TITLE="My Note"` and opens the new file
 vim.api.nvim_create_user_command("Snack", function(opts)
 	local out = vim.fn.system({ "make", "-s", "snack", "TITLE=" .. opts.args })
