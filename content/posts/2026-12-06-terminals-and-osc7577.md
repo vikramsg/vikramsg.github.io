@@ -1,6 +1,7 @@
 ---
 title: "Terminals and OSC7577"
 date: 2026-12-06
+draft: true
 ---
 
 ## IDE 
