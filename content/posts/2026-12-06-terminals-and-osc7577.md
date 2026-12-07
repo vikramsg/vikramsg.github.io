@@ -117,7 +117,7 @@ So with `7577` the following sequence becomes possible
 3. Additionally let the shortcut open the fork in a new split.
 
 And that's it.
-I now have a single key combination that on pressing, I get near instant fork of the session and I can start agenting.
+I now have a single key combination, `Cmd+Shift+F`, that on pressing, I get near instant fork of the session and I can start agenting.
 Pretty cool, but required lots of pieces to fall in place.
 
 ![OpenCode session in a single Herdr pane](/images/terminals-and-osc7577/single-pane.webp)
