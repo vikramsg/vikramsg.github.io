@@ -151,4 +151,4 @@ And my current belief is that both terminals and ADEs have high friction, theref
 ## PS
 
 The entire blog post was written by me!
-I used an agent to find me all reference links.
+I used an agent to find me all reference links and to add captions to the images.
