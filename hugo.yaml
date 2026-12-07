@@ -45,7 +45,7 @@ markup:
             - ["\\(", "\\)"]
 
 menu:
-  # pageRef, not url: Hugo lowercases menu urls, which breaks /Blog/ and /CV/.
+  # pageRef, not url: Hugo lowercases menu urls, which breaks /Blog/.
   main:
     - name: Blog
       pageRef: /blog
@@ -56,12 +56,9 @@ menu:
     - name: About
       pageRef: /about
       weight: 3
-    - name: CV
-      pageRef: /cv
-      weight: 4
     - name: Search
       pageRef: /search
-      weight: 5
+      weight: 4
 
 params:
   description: Vikram Singh's blog on software, data and computational physics.

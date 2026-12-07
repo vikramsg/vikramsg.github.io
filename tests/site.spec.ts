@@ -9,7 +9,6 @@ import path from "node:path";
 const legacyPaths = [
   "/",
   "/Blog/",
-  "/CV/",
   "/feed.xml",
   "/blog_setup/",
   "/blog_paper_wall_model/",
@@ -104,11 +103,11 @@ for (const p of builtSitemapPaths()) {
   });
 }
 
-test("header menu has Blog, Snacks, About, CV in order and each link works", async ({ page }) => {
+test("header menu has Blog, Snacks, About in order and each link works", async ({ page }) => {
   await page.goto("/");
   const items = page.locator("#menu a");
-  await expect(items).toHaveText(["Blog", "Snacks", "About", "CV", "Search"]);
-  for (const name of ["Blog", "Snacks", "About", "CV"]) {
+  await expect(items).toHaveText(["Blog", "Snacks", "About", "Search"]);
+  for (const name of ["Blog", "Snacks", "About"]) {
     await page.goto("/");
     await page.locator("#menu a", { hasText: name }).click();
     await expect(page.locator("h1").first()).toBeVisible();
@@ -170,7 +169,7 @@ test("cross-post link points at part 1", async ({ page }) => {
 
 test("Blog archive lists every post and no snacks", async ({ page, request }) => {
   await page.goto("/Blog/");
-  const postPaths = legacyPaths.filter((p) => !["/", "/Blog/", "/CV/", "/feed.xml"].includes(p));
+  const postPaths = legacyPaths.filter((p) => !["/", "/Blog/", "/feed.xml"].includes(p));
   for (const p of postPaths) await expect(page.locator(`.archive-entry a[href$='${p}']`)).toHaveCount(1);
   await expect(page.locator(".archive-entry a[href*='/snacks/']")).toHaveCount(0);
 });
