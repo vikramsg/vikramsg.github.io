@@ -12,7 +12,7 @@
 
 - This is one Hugo site. Configuration is `hugo.yaml`; content lives in `content/`.
 - The theme is PaperMod, a git submodule at `themes/PaperMod` pinned to a commit. Never edit it. Files in `layouts/` override the theme's files at the same path; check both before changing templates.
-- `/Blog/` and `/CV/` are case-sensitive URLs set with `url:` in `content/blog.md` and `content/cv.md`. Menu entries in `hugo.yaml` use `pageRef`, because Hugo lowercases menu `url` values.
+- `/Blog/` is a case-sensitive URL set with `url:` in `content/blog.md`. Menu entries in `hugo.yaml` use `pageRef`, because Hugo lowercases menu `url` values.
 - Posts migrated from Jekyll set `url:` to their old addresses; `tests/site.spec.ts` lists those URLs. Don't change them. New posts get `/<slug>/` from the filename.
 - Create posts with `make post TITLE="Post Name"` and snacks (short notes) with `make snack TITLE="Note"`. Link between posts with `{{< ref "filename-without-extension" >}}`.
 - Snacks live in `content/snacks/`. They are excluded from the home page, `/Blog/` and `/feed.xml` (`mainSections: [posts]` and `layouts/home.rss.xml`), and have their own feed at `/snacks/feed.xml`.

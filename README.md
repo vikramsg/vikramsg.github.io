@@ -86,7 +86,6 @@ This creates `content/snacks/YYYY-MM-DD-your-note.md`, published at `/snacks/you
 *   **Site configuration**: `hugo.yaml` (title, menu, home page intro, social links, theme options).
 *   **Home page**: the intro text is `params.homeInfoParams` in `hugo.yaml`; the post list below it is automatic.
 *   **About page**: `content/about.md`.
-*   **CV**: `content/cv.md` (served at `/CV/`).
 *   **Blog archive**: `content/blog.md` (served at `/Blog/`).
 *   **Theme**: `themes/PaperMod` is a git submodule pinned to a commit. Don't edit it; override files in `layouts/` instead.
 *   **Local overrides** in `layouts/`:
