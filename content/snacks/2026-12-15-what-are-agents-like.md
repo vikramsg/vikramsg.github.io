@@ -3,7 +3,7 @@ title: "What are agents like"
 date: 2026-12-15
 ---
 
-Opus wants to just talk to me. It feels every minor thing needs my decision. It would rather ask then decide.
+Opus 5.5 wants to just talk to me. It feels every minor thing needs my decision. It would rather ask then decide.
 
 Astra 6.3 thinks it has great taste. It creates beautiful designs, speaks like a seasoned presenter. But does not actually research if its designs are good or simple.
 
