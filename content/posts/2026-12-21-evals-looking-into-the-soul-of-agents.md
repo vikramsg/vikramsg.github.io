@@ -1,7 +1,10 @@
 ---
 title: "Evals: staring into the soul of agents"
-date: 2026-12-20
-draft: true
+date: 2026-12-21
+tweet: >-
+    I ran evals to see why Opus 5.5 makes weird choices while creating PRs.
+    And what I realized was that Opus would rather make its own choices than read my design docs.
+    Lesson learnt. Not going to judge models purely on vibes from now on.
 ---
 
 Editing files like `AGENTS.md` or `SKILL.md` always felt weird to me.
