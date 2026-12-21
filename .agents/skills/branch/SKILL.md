@@ -12,7 +12,7 @@ The first argument must be `commit` or `merge`. If it is missing or unknown, rep
 
 ## Commit and push (both actions)
 
-1. Review the working tree and the changes already on the branch. Commit only the finished work the user wants included. Leave unrelated changes and unpublished drafts untouched, even if already staged. Do not make an empty commit.
+1. Review the working tree and the changes already on the branch. Commit the work the user intends to include, including drafts that are part of that work. Leave unrelated changes untouched, even if they’re staged. Preserve the post’s draft status unless the user asks to change it. Do not make an empty commit.
 2. Push the current branch to `origin` if it has unpublished work to push, setting its upstream if needed. Check what will be pushed first: stop if it includes work the user wants excluded or if the remote branch is ahead or has diverged. Do not force-push.
 3. If the action is `commit`, report the result and stop. Do not open or merge a pull request, deploy, or switch branches. If the action is `merge`, continue directly; the user does not need to invoke `/branch commit` first.
 
