@@ -46,7 +46,7 @@ And Sol `never` wanted to refactor.
 Only add new code.
 Surprisingly Opus was not so afraid and actually chose to occasionally refactor.
 But since it chose `not to` read the design docs, it came up with worse designs (maybe it would come up with worse designs even if it read the docs but it would probably have been a bit better).
-And on tasks where I did not pay much attention, the code became worse and worse. 
+And on tasks where I did not pay much attention, the code would get worse very quickly. 
 
 All in all, I came away with quite a few lessons. 
 Starting with the fact that I should do more evals.
