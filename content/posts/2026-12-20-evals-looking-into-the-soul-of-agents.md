@@ -50,20 +50,21 @@ And on tasks where I did not pay much attention, the code would get worse very q
 
 All in all, I came away with quite a few lessons. 
 Starting with the fact that I should do more evals.
-The vibes based way to edit `AGENTS.md` and `SKILL.md` does not really work if I cannot judge if they are working or just wasted work.
+The vibes based way to edit `AGENTS.md` and `SKILL.md` does not really work if I cannot determin their effectiveness.
 Second, having a store of agent transcripts and an easy way to search them is really useful.
-Good on `opencode` to make such a nice API.
+Good on `opencode` to make such a nice API to search past sessions.
 Third, I am actually impressed that for all practical purpose I could just replace Opus 5.5 with 6.2 Sol and it would work fairly reasonably if the problem is well specified.
 Fourth, to specify the problem well. Even as people have moved off having `plan` and `build` modes, I stayed in that workflow even though I did not maintain separate `plan` and `build` config.
-I would spend quite a bit of time on planning out the task and then let agents do the build.
-And then review after they were finished.
-It worked fairly well for small tasks, but as the tasks became bigger, the code became worse.
-Clearly I know why now.
-And finally, I am even more convinced that the only way this is going to get better for larger tasks is to have 0 tech debt.
+I still spend quite a bit of time on planning out the task and then let agents do the build.
+And then review after they are finished.
+It has worked fairly well for small tasks, but as the tasks becomes bigger, the code becomes worse.
+Now I have a much better idea on why.
+And finally, I am even more convinced that the only way this is going to get better for larger tasks is to have 0 tech debt (which is a fantasy but is becoming a bottleneck).
 Because if agents don't refactor well, then they will follow existing patterns.
 And if existing patterns have tech debt, then its only going to multiply. 
 
-P.S. I wrote this long post about evaling Opus and GPT Sol while doing `all` of it using `Neon`. Why no `Neon` eval you may ask.
+P.S. I wrote this long post about evaling Opus and GPT Sol while doing `all` of the evals using `Neon`. 
+Why no `Neon` eval you may ask.
 Simple. I am too afraid of Google banning me for using any part of their API wrong.
 While both Opus and GPT have good support for `opencode` letting me experiment as much as I want, `Neon` is only tied to `antigravity` and I have heard horror stories about using any part of `antigravity` wrong.
 
