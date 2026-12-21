@@ -1,0 +1,11 @@
+# Internal Markdown output removed before the Pages artifact is uploaded.
+mediaTypes:
+  text/markdown:
+    suffixes: [md]
+outputFormats:
+  XShare:
+    mediaType: text/markdown
+    baseName: x-share-summary
+    isPlainText: true
+outputs:
+  home: [HTML, RSS, JSON, XShare]
