@@ -13,7 +13,7 @@ The first argument must be `commit` or `merge`. If it is missing or unknown, rep
 ## Commit and push (both actions)
 
 1. Review the working tree and the changes already on the branch. Commit the work the user intends to include, including drafts that are part of that work. Leave unrelated changes untouched, even if they’re staged. Preserve the post’s draft status unless the user asks to change it. Do not make an empty commit.
-2. Push the current branch to `origin` if it has unpublished work to push, setting its upstream if needed. Check what will be pushed first: stop if it includes work the user wants excluded or if the remote branch is ahead or has diverged. Do not force-push.
+2. Review what will be pushed and leave out work the user wants excluded. Push the current branch to `origin`, setting its upstream if needed. After rebasing any branch other than `main`, use `git push --force-with-lease` when the rebase makes a normal push non-fast-forward. No additional confirmation is required. Never force-push `main` or use plain `--force`.
 3. If the action is `commit`, report the result and stop. Do not open or merge a pull request, deploy, or switch branches. If the action is `merge`, continue directly; the user does not need to invoke `/branch commit` first.
 
 ## Merge and deploy (`/branch merge` only)
