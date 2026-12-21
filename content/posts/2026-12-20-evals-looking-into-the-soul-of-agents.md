@@ -31,7 +31,7 @@ That is, if `AGENTS.md` has for eg. a line saying `design patterns for Python ar
 If the rule wasn't directly written in `AGENTS.md`, then it may as well not exist.
 Maybe what Anthropic found was that design docs were on average outdated and built in that behaviour into Opus.
 But, the fact is I explicitly created docs so that Opus did not keep using bad patterns.
-But since it ignored them, it kept making choices that `it` thought was better than my design docs, but they were clearly worse.
+But since it ignored them, it kept making choices that `it` thought were better than my design docs, but they were usually worse.
 And surprisingly the evals found that all I needed to do in `AGENTS.md` was to over-prescribe a bit and say `when editing Python, follow docs/python-patterns.md` and suddenly it started reading them!
 Very small change but strong trigger.
 Which I have often avoided because I do not want to over-prescribe since agents often tangle themselves into too many constraints and start refusing to do stuff.
@@ -39,7 +39,7 @@ I want to make another remark on Opus but first let's talk about the other model
 
 GPT 6.2 Sol was very surprising.
 During evals, we (Neon mostly and I found through its reports to me) found that Sol `always` read the docs.
-Event when they were not over-presribed.
+Event when they were not over-prescribed.
 And `always` ignored them.
 Because almost always, following these patterns would require doing some amount of refactoring.
 And Sol `never` wanted to refactor.
