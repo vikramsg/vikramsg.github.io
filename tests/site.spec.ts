@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -224,6 +224,53 @@ test("filename dates match front-matter dates", () => {
       const frontMatterDate = readFileSync(path.join(dir, name), "utf8").match(/^date:\s*(\d{4}-\d{2}-\d{2})/m)?.[1];
       expect(frontMatterDate ?? fileDate, `${dir}/${name}`).toBe(fileDate);
     }
+  }
+});
+
+test("the deploy summary prefills X links for published posts and snacks with tweet metadata", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "hugo-x-share-"));
+  try {
+    const content = path.join(dir, "content");
+    const output = path.join(dir, "public");
+    mkdirSync(path.join(content, "posts"), { recursive: true });
+    mkdirSync(path.join(content, "snacks"));
+
+    const tweet = "R&D: notes from Hugo (with examples) 👋\nRead more:";
+    const fixtures = {
+      "posts/2020-01-01-test-post.md": { title: "A test post", url: "/custom-post-url/", tweet },
+      "snacks/2020-01-02-test-snack.md": { title: "A test snack", tweet: "A quick note" },
+      "posts/2020-01-03-draft.md": { title: "Draft", tweet, draft: true },
+      "snacks/2099-01-01-future.md": { title: "Future", tweet },
+      "posts/2020-01-04-unchanged.md": { title: "Unchanged", tweet },
+      "posts/2020-01-05-no-tweet.md": { title: "No tweet" },
+      "snacks/2020-01-06-blank-tweet.md": { title: "Blank tweet", tweet: "   " },
+    };
+    for (const [file, frontMatter] of Object.entries(fixtures)) {
+      const fields = Object.entries(frontMatter).map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
+      writeFileSync(path.join(content, file), `---\n${fields.join("\n")}\n---\n\nTest content.\n`);
+    }
+
+    const changedPaths = Object.keys(fixtures)
+      .filter((file) => !file.endsWith("unchanged.md"))
+      .map((file) => `content/${file}`);
+    execFileSync("mise", [
+      "exec", "--", "hugo", "--quiet", "--environment", "production",
+      "--config", "hugo.yaml,.github/hugo-deploy.yaml",
+      "--contentDir", content, "--destination", output, "--baseURL", "https://example.com/",
+    ], { env: { ...process.env, HUGO_X_SHARE: JSON.stringify({ paths: changedPaths }) } });
+
+    const summary = readFileSync(path.join(output, "x-share-summary.md"), "utf8");
+    const intents = [...summary.matchAll(/\[Post on X\]\(<([^>]+)>\)/g)].map((match) => new URL(match[1]));
+    expect(intents).toHaveLength(2);
+    for (const intent of intents) expect(`${intent.origin}${intent.pathname}`).toBe("https://x.com/intent/tweet/");
+    expect(Object.fromEntries(intents.map((intent) => [
+      intent.searchParams.get("url"), intent.searchParams.get("text"),
+    ]))).toEqual({
+      "https://example.com/custom-post-url/": tweet,
+      "https://example.com/snacks/test-snack/": "A quick note",
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 

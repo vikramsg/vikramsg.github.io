@@ -19,9 +19,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      x-summary: ${{ steps.build.outputs.x-summary }}
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           submodules: recursive
       # Installs the Hugo version pinned in mise.toml.
       - uses: jdx/mise-action@v5
@@ -29,10 +32,33 @@ jobs:
           install_args: hugo
       - id: pages
         uses: actions/configure-pages@v6
-      - name: Build
+      - id: build
+        name: Build
+        shell: bash
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          export HUGO_X_SHARE='{"paths":[]}'
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]] && git cat-file -e "$BEFORE_SHA^{tree}" 2>/dev/null; then
+            HUGO_X_SHARE=$(
+              git diff --no-renames --name-only -z --diff-filter=AM \
+                "$BEFORE_SHA" "$GITHUB_SHA" -- content/posts/ content/snacks/ |
+                jq -Rs '{paths: (split("\u0000") | map(select(length > 0)))}'
+            )
+          fi
+
+          hugo --gc --minify --baseURL "$BASE_URL/" --config hugo.yaml,.github/hugo-deploy.yaml
+
+          if [[ -s public/x-share-summary.md ]]; then
+            {
+              echo 'x-summary<<X_SHARE_SUMMARY'
+              cat public/x-share-summary.md
+              echo 'X_SHARE_SUMMARY'
+            } >> "$GITHUB_OUTPUT"
+          fi
+          rm -f public/x-share-summary.md
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
@@ -46,3 +72,8 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Show Post on X links
+        if: needs.build.outputs.x-summary != ''
+        env:
+          X_SUMMARY: ${{ needs.build.outputs.x-summary }}
+        run: printf '%s\n' "$X_SUMMARY" | tee -a "$GITHUB_STEP_SUMMARY"
