@@ -111,3 +111,7 @@ Check PaperMod's `theme.toml` for the minimum Hugo version and bump `mise.toml` 
 ## Deployment
 
 `.github/workflows/hugo.yml` builds the site and deploys it to GitHub Pages on every push to `main`. The repository's **Settings → Pages → Source** must be set to **GitHub Actions**.
+
+### Sharing on X
+
+To get a **Post on X** link, set `tweet: "Your announcement text"` in a post or snack's front matter. When a push adds or edits that content and it goes live, the Actions run summary links to X with the announcement text and canonical URL prefilled. You review the draft and click **Post** on X.
