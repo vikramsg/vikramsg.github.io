@@ -65,6 +65,14 @@ flowchart LR
 
 ## OpenCode
 
+As I mentioned already, the harness I used for evals was `opencode`.
+I have been using `opencode` for quite a while.
+I like that I can use multiple models (like GPT series as well as Claude models).
+I like that it has great API's for customization.
+And I especially like that because I have used it for so long, I have a lot of sessions captured in its history with easy querying available. 
+So I could use past sessions as the starting point and then use more or less the same harness to run with context chnages during optimization.
+And of course its great that it includes a programmable SDK.
+
 
 ```mermaid
 sequenceDiagram
@@ -79,6 +87,22 @@ sequenceDiagram
     O-->>H: Agent output
 ```
 
+## Ax
+
+The optimizer was the biggest learning curve for me.
+I have on and off tried to figure out what [DSPY](https://dspy.ai/) was but it always felt obtuse.
+Part of it was also that this is not like any optimizer I have every used.
+I am familiar with both gradient based optimizations as well as more heuristic optimization algorithms like Genetic Algorithms (GA)
+but yet DSPY felt very strange.
+After all there is no gradient, no mathematical formulation.
+Its very heuristics based but even heuristic based algorithms like GA have a mathematical formulation that somewhat makes it more understandable.
+DSPY is weird in that its very reasoning based. 
+It uses scores and reasoning traces to propose context updates which run in a loop.
+The loop is the most familiar part here for me.
+
+DSPY of course is Python based, so I adopted `Ax` which is a TypeScript implementation of DSPY.
+<!--Ax needs additional setting up for the optimization. Reasoning traces can be taken from LLM response but we need scoring of the output. Which is where LLM as judge is required-->
+
 ```mermaid
 flowchart TB
     A["<b>Ax Optimizer</b><br/>(proposes updates to AGENTS.md, SKILL.md, etc.)"]
@@ -90,3 +114,4 @@ flowchart TB
     J -->|"score + reasons"| A
 ```
 
+### LLM as Judge 
