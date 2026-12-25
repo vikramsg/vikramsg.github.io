@@ -4,13 +4,52 @@ date: 2026-12-24
 draft: true
 ---
 
-I wrote a [post](#citation-here) about how models feel.
+I wrote a [post]({{< ref "2026-12-21-evals-looking-into-the-soul-of-agents" >}}) about how models feel.
 In it, I used evals to help me base these feelings more concretely via evals.
 But I skipped setting up evals completely.
 That was because I had a feeling it deserved its own post.
-This post is to fill that gap.
+So here it is!
 
-<Some way to represent opencode sdk, ax and srt as cards inside the blogpost with links and icons included>
+I started by formulating the [mathematical statement](https://github.com/vikramsg/dotfiles/blob/main/evals/docs/EVALS_CONTRACT.md) so that I had a good idea about what I was trying to do.
+It also gave me a better intuition about why the different components that I am going to talk about, were required.
+To start with I decided that at a high level I needed a `SKILL.md` and a evals `CLI`.
+This is more from experience where I have realized that when I start doing something repeatedly, this combination works really well.
+The skill to give an overview to the agent on what the main tasks are, and how to use the CLI.
+And the CLI itself to define the deterministic components of the task.
+
+## CLI
+
+The CLI is vibe-written in TypeScript.
+That choice was because I wanted to rely on the `OpenCode` SDK as the agent harness.
+This is because `OpenCode` has traditionally been the harness I have used most heavily for the past several months (it has changed since Neon came out and I have had to use Antigravity purely because other harnesses are not allowed with Neon).
+The 2 other main components I needed were a sandbox library and an optimizer.
+Both were decided majorly by having a TypeScript version as well as Github popularity.
+`Ax` became the optimizer and Anthropic `SRT` the sandbox. 
+All these components were wired into the CLI so that an eval was basically setting up inputs and then driving the CLI to create optimized candidates.
+
+{{< cards >}}
+{{< card title="OpenCode SDK" url="https://opencode.ai/docs/sdk/" icon="terminal" >}}
+Runs the agent session in-process.
+{{< /card >}}
+{{< card title="Ax" url="https://github.com/ax-llm/ax" icon="sliders" >}}
+TypeScript DSPy for optimizing context.
+{{< /card >}}
+{{< card title="SRT" url="https://github.com/anthropic-experimental/sandbox-runtime" icon="shield" >}}
+Anthropic's sandbox runtime (`sandbox-exec` / `bubblewrap`).
+{{< /card >}}
+{{< /cards >}}
+
+## Sandbox
+
+Going into this, I had the vague sense that I would need a sandbox but until I started thinking about the mathematical formulation I did not know precisely why.
+After going about setting one up, my primary reason for setting up one turned out to be to allow evals to run on past sessions where the code was merged.
+In these sessions, there were problems identified in the agent approach and so required back and forth with the agent before finally merging the better version.
+And so, one of the targets was to figure out if better context could have driven the agent to get to the final solution without the back and forth.
+But if the agent had access to GitHub, or past OpenCode sessions etc then it could possibly cheat and come up with the correct solution.
+The sandbox is there to prevent this.
+It creates a baseline environment that is the same as when the original session happened, but updates the context only.
+And cuts off access to the internet.
+Except access to the model API's because we still want the agents to work!
 
 ```mermaid
 flowchart LR
@@ -22,6 +61,10 @@ flowchart LR
         N ~~~ F ~~~ E
     end
 ```
+
+
+## OpenCode
+
 
 ```mermaid
 sequenceDiagram

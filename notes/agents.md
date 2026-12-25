@@ -12,4 +12,4 @@
 12. Neon ended up often rewriting prompt so that the task was more focused rather than trying to do too much
 13. Initial Review task was a good starting point since it allowed having a very narrow scope. So a good starting point to get used to evals
 14. I ended up creating a CLI since in general I have ended up having a feeling that a SKILL + CLI is usually a good combination to get repeated workflows working reliably 
-15. My choices were mostly on what the libraries to use were. I ended up selecting TypeScript libs because I wanted to use `opencode` SDK since that was closest to my regular use of `opencode` as my coding harness. So `ax` for DSPY and `srt` as the sandbox runtime from Anthropic 
+15. My choices were mostly on what the libraries to use were. I ended up selecting TypeScript libs because I wanted to use `opencode` SDK since that was closest to my regular use of `opencode` as my coding harness. So `ax` for DSPY and `srt` as the sandbox runtime from Anthropic. Also the mathematical formulation that lead me to figure out better what was required 
