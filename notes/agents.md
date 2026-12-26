@@ -7,3 +7,4 @@
 7. There were some back and forth with Neon on judge as llm leading to Neon benchmarking the judge using merged PRs 
 8. Neon ended up often rewriting prompt so that the task was more focused rather than trying to do too much
 9. Initial Review task was a good starting point since it allowed having a very narrow scope. So a good starting point to get used to evals
+10. Initial experiments were without trial and test cases which lead to too narrow fixes that would not generalize
