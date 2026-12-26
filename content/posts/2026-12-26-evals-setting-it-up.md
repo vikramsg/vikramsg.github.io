@@ -1,12 +1,17 @@
 ---
 title: "Evals: Setting it up"
 date: 2026-12-26
-draft: true
+tweet: |-
+    Follow-up to my last post on evals: This time the setup.
+    
+    It's a TypeScript CLI + SKILL.md wiring together OpenCode,
+    Anthropic SRT sandbox, and Ax (DSPy in TS) with LLM as judge.
+    Pretty happy with it since it has already done some useful AGENTS.md fixes.
 ---
 
 I wrote a [post]({{< ref "2026-12-21-evals-looking-into-the-soul-of-agents" >}}) about how models feel.
 These feelings were not just vibes, but based on eval results.
-But I skipped my actual evels setup in the post.
+But I skipped my actual evals setup in the post.
 That was because it deserved its own post.
 Which is what we are going to do here.
 
@@ -120,7 +125,7 @@ The other getting used to part of doing evals is the idea of the LLM as a judge.
 Essentially, the optimizer requires a score.
 And a `gradient`.
 Which in this case is the Judge's reasoning as to why it failed an evaluation.
-Based on the combination of score and reasoning, the optimizer in `Ax` which is usally GEPA, proposes updates to the context.
+Based on the combination of score and reasoning, the optimizer in `Ax` which is usually GEPA, proposes updates to the context.
 As anyone who has worked with LLMs will attest, they are very finicky.
 And of course non-deterministic.
 So the eval can fail, but not because the framework is wrong.
