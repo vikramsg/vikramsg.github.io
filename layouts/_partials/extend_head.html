@@ -15,10 +15,37 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
 {{- end }}
 {{- if $hasMermaid }}
+<style>
+  .mermaid {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+</style>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.esm.min.mjs';
-  const dark = document.body.classList.contains('dark');
-  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });
+  const sources = new Map();
+  const renderMermaid = async () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const nodes = document.querySelectorAll('.mermaid');
+    if (nodes.length === 0) return;
+    nodes.forEach((node) => {
+      if (!sources.has(node)) sources.set(node, node.textContent);
+      node.removeAttribute('data-processed');
+      node.textContent = sources.get(node);
+    });
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+    await mermaid.run({ nodes });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaid, { once: true });
+  } else {
+    renderMermaid();
+  }
+  new MutationObserver(renderMermaid).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
 </script>
 {{- end }}
 
