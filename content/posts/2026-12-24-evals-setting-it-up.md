@@ -1,29 +1,29 @@
 ---
 title: "Evals: Setting it up"
-date: 2026-12-24
+date: 2026-12-26
 draft: true
 ---
 
 I wrote a [post]({{< ref "2026-12-21-evals-looking-into-the-soul-of-agents" >}}) about how models feel.
-In it, I used evals to help me base these feelings more concretely via evals.
-But I skipped setting up evals completely.
-That was because I had a feeling it deserved its own post.
-So here it is!
+These feelings were not just vibes, but based on eval results.
+But I skipped my actual evels setup in the post.
+That was because it deserved its own post.
+Which is what we are going to do here.
 
-I started by formulating the [mathematical statement](https://github.com/vikramsg/dotfiles/blob/main/evals/docs/EVALS_CONTRACT.md) so that I had a good idea about what I was trying to do.
-It also gave me a better intuition about why the different components that I am going to talk about, were required.
-To start with I decided that at a high level I needed a `SKILL.md` and a evals `CLI`.
-This is more from experience where I have realized that when I start doing something repeatedly, this combination works really well.
-The skill to give an overview to the agent on what the main tasks are, and how to use the CLI.
+I started by formulating a [mathematical statement](https://github.com/vikramsg/dotfiles/blob/main/evals/docs/EVALS_CONTRACT.md) so that I had a good idea about what I was trying to do.
+It allowed me to figure out what components were required to setup my evals framework.
+At a high level I decided to structure the framework as a `SKILL.md` and a CLI.
+This is a combination I have increasingly relied on to create repeatable agent workflows.
+The skill gives an overview to the agent on what the main tasks are, and how to use the CLI.
 And the CLI itself to define the deterministic components of the task.
 
 ## CLI
 
-The CLI is vibe-written in TypeScript.
-That choice was because I wanted to rely on the `OpenCode` SDK as the agent harness.
-This is because `OpenCode` has traditionally been the harness I have used most heavily for the past several months (it has changed since Neon came out and I have had to use Antigravity purely because other harnesses are not allowed with Neon).
+The CLI is vibed in TypeScript.
+That was because I wanted to rely on the `OpenCode` SDK as the agent harness,
+since `OpenCode` has been the harness I have used most heavily for the past several months (it has changed since Neon came out and I have had to use Antigravity purely because other harnesses are not allowed with Neon).
 The 2 other main components I needed were a sandbox library and an optimizer.
-Both were decided majorly by having a TypeScript version as well as Github popularity.
+Both choices were decided majorly by having a TypeScript version as well as Github popularity.
 `Ax` became the optimizer and Anthropic `SRT` the sandbox. 
 All these components were wired into the CLI so that an eval was basically setting up inputs and then driving the CLI to create optimized candidates.
 
@@ -42,13 +42,13 @@ Anthropic's sandbox runtime (`sandbox-exec` / `bubblewrap`).
 ## Sandbox
 
 Going into this, I had the vague sense that I would need a sandbox but until I started thinking about the mathematical formulation I did not know precisely why.
-After going about setting one up, my primary reason for setting up one turned out to be to allow evals to run on past sessions where the code was merged.
-In these sessions, there were problems identified in the agent approach and so required back and forth with the agent before finally merging the better version.
+After going about setting one up, my primary reason for needing one turned out to be to allow evals to run on past sessions.
+In these sessions, I identified problems in the agent approach and so required back and forth with the agent before finally merging the better version.
 And so, one of the targets was to figure out if better context could have driven the agent to get to the final solution without the back and forth.
 But if the agent had access to GitHub, or past OpenCode sessions etc then it could possibly cheat and come up with the correct solution.
 The sandbox is there to prevent this.
-It creates a baseline environment that is the same as when the original session happened, but updates the context only.
-And cuts off access to the internet.
+It creates a baseline environment that is the same as when the original session happened, but the context is allowed to be updated.
+And it cuts off access to the internet.
 Except access to the model API's because we still want the agents to work!
 
 ```mermaid
@@ -70,7 +70,7 @@ I have been using `opencode` for quite a while.
 I like that I can use multiple models (like GPT series as well as Claude models).
 I like that it has great API's for customization.
 And I especially like that because I have used it for so long, I have a lot of sessions captured in its history with easy querying available. 
-So I could use past sessions as the starting point and then use more or less the same harness to run with context chnages during optimization.
+So I could use past sessions as the starting point and then use more or less the same harness to run with context changes during optimization.
 And of course its great that it includes a programmable SDK.
 
 
@@ -91,9 +91,9 @@ sequenceDiagram
 
 The optimizer was the biggest learning curve for me.
 I have on and off tried to figure out what [DSPY](https://dspy.ai/) was but it always felt obtuse.
-Part of it was also that this is not like any optimizer I have every used.
+Part of it was also that this is not like any optimizer I have ever used.
 I am familiar with both gradient based optimizations as well as more heuristic optimization algorithms like Genetic Algorithms (GA)
-but yet DSPY felt very strange.
+but DSPY felt very strange.
 After all there is no gradient, no mathematical formulation.
 Its very heuristics based but even heuristic based algorithms like GA have a mathematical formulation that somewhat makes it more understandable.
 DSPY is weird in that its very reasoning based. 
@@ -101,7 +101,7 @@ It uses scores and reasoning traces to propose context updates which run in a lo
 The loop is the most familiar part here for me.
 
 DSPY of course is Python based, so I adopted `Ax` which is a TypeScript implementation of DSPY.
-<!--Ax needs additional setting up for the optimization. Score + Reasoning. Which is where LLM as judge is required-->
+While DSPY is more than just an optimizer (its a full agent framework) and so is Ax, I am essentially using it as a library for optimizing context.
 
 ```mermaid
 flowchart TB
@@ -129,3 +129,18 @@ So one heuristic that helps in this case is to always evaluate the Judge on the 
 For eg. if the case being evaluated is when we had to go through 2-3 rounds of back and forth before finalizing the solution,
 the Judge should report the final result as successful.
 But not the intermediate ones.
+
+## Finally
+
+So there it is.
+My evals setup.
+I have tried to focus this post on the technical setup.
+However I will point out again that the setup was (and is) mostly driven by Neon after I had decided `what` I wanted to do and which libraries to use.
+Even then there were a lot of learnings before the setup could get to useful state.
+And now it feels in a good enough place for me to drive context updates for any repo I am working on.
+Which I think is the most important part. 
+
+## Note
+
+1. To get a direct look at the code, point your agent at https://github.com/vikramsg/dotfiles/tree/main/evals which has the full CLI in its current state. In addition [this folder](https://github.com/vikramsg/dotfiles/tree/main/evals/experiments/runs) also has results from actual evaluations.
+2. The entire post was hand written by me. The diagrams came from Neon in Antigravity but after a lot of back and forth.
