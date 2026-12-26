@@ -1,0 +1,67 @@
+.link-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+.post-content .link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 1rem;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  box-shadow: none;
+  color: var(--primary);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.post-content .link-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.link-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  color: var(--primary);
+}
+
+.link-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.link-card-title {
+  flex: 1;
+}
+
+.link-card-arrow {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--secondary);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.post-content .link-card:hover .link-card-arrow {
+  transform: translate(2px, -2px);
+  color: var(--primary);
+}
+
+.link-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--secondary);
+}
