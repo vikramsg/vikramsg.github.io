@@ -34,7 +34,7 @@ Runs the agent session in-process.
 {{< card title="Ax" url="https://github.com/ax-llm/ax" icon="sliders" >}}
 TypeScript DSPy for optimizing context.
 {{< /card >}}
-{{< card title="SRT" url="https://github.com/anthropic-experimental/sandbox-runtime" icon="shield" >}}
+{{< card title="SRT" url="https://github.com/anthropics/sandbox-runtime" icon="shield" >}}
 Anthropic's sandbox runtime (`sandbox-exec` / `bubblewrap`).
 {{< /card >}}
 {{< /cards >}}
@@ -101,7 +101,7 @@ It uses scores and reasoning traces to propose context updates which run in a lo
 The loop is the most familiar part here for me.
 
 DSPY of course is Python based, so I adopted `Ax` which is a TypeScript implementation of DSPY.
-<!--Ax needs additional setting up for the optimization. Reasoning traces can be taken from LLM response but we need scoring of the output. Which is where LLM as judge is required-->
+<!--Ax needs additional setting up for the optimization. Score + Reasoning. Which is where LLM as judge is required-->
 
 ```mermaid
 flowchart TB
@@ -115,3 +115,17 @@ flowchart TB
 ```
 
 ### LLM as Judge 
+
+The other getting used to part of doing evals is the idea of the LLM as a judge.
+Essentially, the optimizer requires a score.
+And a `gradient`.
+Which in this case is the Judge's reasoning as to why it failed an evaluation.
+Based on the combination of score and reasoning, the optimizer in `Ax` which is usally GEPA, proposes updates to the context.
+As anyone who has worked with LLMs will attest, they are very finicky.
+And of course non-deterministic.
+So the eval can fail, but not because the framework is wrong.
+But because the Judge was not setup correctly.
+So one heuristic that helps in this case is to always evaluate the Judge on the actual tasks that passed.
+For eg. if the case being evaluated is when we had to go through 2-3 rounds of back and forth before finalizing the solution,
+the Judge should report the final result as successful.
+But not the intermediate ones.
