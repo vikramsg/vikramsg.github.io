@@ -57,5 +57,9 @@ post snack:
 	FILE="content/$@s/$$(date +%Y-%m-%d)-$$SLUG.md"; \
 	if [ -e "$$FILE" ]; then echo "Error: $$FILE already exists."; exit 1; fi; \
 	ESCAPED=$$(printf '%s' "$$TITLE" | sed 's/\\/\\\\/g; s/"/\\"/g'); \
-	printf -- '---\ntitle: "%s"\ndate: %s\n---\n\n' "$$ESCAPED" "$$(date +%Y-%m-%d)" > "$$FILE"; \
+	if [ "$@" = "post" ]; then \
+		printf -- '---\ntitle: "%s"\ndate: %s\ndraft: true\n---\n\n' "$$ESCAPED" "$$(date +%Y-%m-%d)" > "$$FILE"; \
+	else \
+		printf -- '---\ntitle: "%s"\ndate: %s\n---\n\n' "$$ESCAPED" "$$(date +%Y-%m-%d)" > "$$FILE"; \
+	fi; \
 	echo "Created $$FILE"
