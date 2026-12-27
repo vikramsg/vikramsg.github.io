@@ -17,10 +17,10 @@ So they can spiral into trying to fix every edge case, as well as create chains 
 
 ## Combined the 2 become bureaucracy
 
-In combination, agents start over-prescribing and then believe their own prescription is `the way`.
+In combination, agents start over-prescribing and then believe their own prescription as the `only allowed way`.
 And it becomes impossible to steer them away from this self-created jail.
 
 Ultimately we want repeatable, reliable workflows.
-But this bureaucracy means, each workflow can be painful to engineer.
-Every initial attempt will have too many of these and only as I encounter each friction point can I fix the issue.
+But because of the bureaucracy, each workflow can be painful to engineer.
+Every initial attempt will have too many of these friction points and only as I encounter each friction point can I fix it, but usually only 1 at a time.
 
