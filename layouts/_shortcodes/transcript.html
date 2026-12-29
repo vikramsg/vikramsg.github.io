@@ -1,0 +1,7 @@
+{{- $title := .Get "title" -}}
+<section class="transcript">
+  {{- if $title }}
+  <div class="transcript-header">{{ $title }}</div>
+  {{- end }}
+  {{- .Inner -}}
+</section>

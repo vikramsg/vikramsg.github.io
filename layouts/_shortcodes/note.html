@@ -1,0 +1,5 @@
+{{- $label := .Get "label" | default "Note" -}}
+<aside class="transcript-note">
+  <span class="transcript-note-label">{{ $label }}</span>
+  {{ .Inner | strings.TrimSpace | markdownify }}
+</aside>

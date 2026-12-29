@@ -1,0 +1,182 @@
+.transcript {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--theme);
+}
+
+.transcript-header {
+  padding: 0.55rem 0.95rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: var(--entry);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.transcript-turn {
+  position: relative;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--border);
+}
+
+.transcript-turn + .transcript-turn {
+  border-top: 1px solid var(--border);
+}
+
+.transcript-turn:first-child {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.transcript-turn:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.transcript-turn:only-child {
+  border-radius: var(--radius);
+}
+
+.transcript-turn--me {
+  border-left-color: var(--primary);
+}
+
+.transcript-turn--agent {
+  background: var(--entry);
+  border-left-color: var(--secondary);
+}
+
+.transcript-speaker {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.transcript-turn--me .transcript-speaker {
+  color: var(--primary);
+}
+
+.transcript-body {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--content);
+}
+
+.transcript-body p {
+  margin: 0 0 0.5rem;
+}
+
+.transcript-body p:last-child {
+  margin-bottom: 0;
+}
+
+.transcript-body ul,
+.transcript-body ol {
+  margin: 0.35rem 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.transcript-summary {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--content);
+}
+
+.transcript-summary p {
+  margin: 0;
+}
+
+.transcript-details {
+  margin-top: 0.45rem;
+}
+
+.transcript-details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--secondary);
+  user-select: none;
+  list-style: none;
+}
+
+.transcript-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.transcript-details summary::before {
+  content: "▸ ";
+  display: inline-block;
+}
+
+.transcript-details[open] summary::before {
+  content: "▾ ";
+}
+
+.transcript-details summary:hover {
+  color: var(--primary);
+}
+
+.transcript-details-content {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.transcript-details-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline callout on narrow viewports */
+.transcript-note {
+  margin: 0.7rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 2px solid var(--primary);
+  background: var(--code-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--secondary);
+}
+
+.transcript-note-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.transcript-note p {
+  margin: 0 0 0.35rem;
+}
+
+.transcript-note p:last-child {
+  margin-bottom: 0;
+}
+
+/* Margin sidenotes on wide desktop viewports */
+@media (min-width: 1320px) {
+  .transcript-turn--has-note .transcript-note {
+    position: absolute;
+    top: -1px;
+    left: calc(100% + 1.5rem);
+    width: 245px;
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--entry);
+  }
+}

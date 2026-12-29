@@ -1,0 +1,28 @@
+{{- $who := lower (.Get "who" | default "me") -}}
+{{- $label := .Get "label" | default (cond (eq $who "me") "Me" "Neon") -}}
+{{- $summary := .Get "summary" -}}
+{{- $note := .Get "note" -}}
+{{- $noteLabel := .Get "noteLabel" | default "Note" -}}
+{{- $inner := .Inner | strings.TrimSpace | markdownify -}}
+<div class="transcript-turn transcript-turn--{{ $who }}{{ if $note }} transcript-turn--has-note{{ end }}">
+  <div class="transcript-main">
+    <span class="transcript-speaker">{{ $label }}</span>
+    {{- if $summary }}
+    <div class="transcript-summary">{{ $summary | markdownify }}</div>
+    {{- if $inner }}
+    <details class="transcript-details">
+      <summary>Show full reply</summary>
+      <div class="transcript-details-content">{{ $inner }}</div>
+    </details>
+    {{- end }}
+    {{- else }}
+    <div class="transcript-body">{{ $inner }}</div>
+    {{- end }}
+  </div>
+  {{- if $note }}
+  <aside class="transcript-note">
+    <span class="transcript-note-label">{{ $noteLabel }}</span>
+    {{ $note | markdownify }}
+  </aside>
+  {{- end }}
+</div>
